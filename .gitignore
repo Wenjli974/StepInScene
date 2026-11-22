@@ -7,3 +7,9 @@ dist/
 *.log
 .DS_Store
 Thumbs.db
+
+# 本地截图草稿，不提交
+tools/shots/
+
+# 动作识别的 wasm：由 tools/mediapipe.mjs 从 node_modules 复制过来
+public/mediapipe/wasm/

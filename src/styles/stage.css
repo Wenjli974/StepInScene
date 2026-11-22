@@ -1,0 +1,370 @@
+/* 书页本身：背景、纸偶、闪卡、气泡、飞行的水果、小星星 */
+
+.page,
+.page-stack {
+  position: absolute;
+  left: 186px;
+  top: 80px;
+  width: 1228px;
+  height: 700px;
+  border-radius: 36px;
+}
+
+.page-stack {
+  background: #fff;
+  box-shadow: 0 3px 8px rgba(120, 80, 30, 0.18);
+}
+
+.page-stack-a {
+  background: #fff6e2;
+  transform: rotate(-1.3deg) translate(-6px, 8px);
+}
+
+.page-stack-b {
+  transform: rotate(0.9deg) translate(5px, 6px);
+}
+
+.page {
+  border: 10px solid #fff;
+  box-shadow: 0 10px 0 var(--paper-edge), 0 24px 40px rgba(120, 80, 30, 0.28);
+}
+
+.page-art {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  background: #fff;
+  border-radius: 26px;
+}
+
+.page-art img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.page-art.is-faded img {
+  opacity: 0.55;
+}
+
+/* ---------- 纸偶 ---------- */
+/* 外层负责位置（移动时有过渡），里面的按钮负责各种小动作 */
+.sprite {
+  position: absolute;
+  transform: translateX(-50%);
+  transition: left 0.7s cubic-bezier(0.5, 0, 0.3, 1), bottom 0.7s cubic-bezier(0.5, 0, 0.3, 1);
+}
+
+.puppet {
+  position: relative;
+  display: block;
+  transform-origin: 50% 100%;
+  filter: drop-shadow(0 5px 0 rgba(91, 70, 54, 0.16)) drop-shadow(0 12px 10px rgba(91, 70, 54, 0.28));
+  animation: appear 0.45s cubic-bezier(0.3, 1.6, 0.5, 1) backwards;
+}
+
+.puppet img {
+  display: block;
+  transform-origin: 50% 100%;
+  transition: height 0.5s;
+}
+
+.puppet.is-character img {
+  animation: sway 3.2s ease-in-out infinite;
+}
+
+.puppet:hover img {
+  animation: wiggle 0.5s ease-in-out infinite;
+}
+
+.puppet.is-talking img {
+  animation: hop 0.55s ease-in-out 3;
+}
+
+.puppet.is-cheering img {
+  animation: hop 0.8s ease-in-out infinite;
+}
+
+/* 闪卡 */
+.card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 134px;
+  padding: 10px 4px 4px;
+  background: #fff;
+  border: 4px solid var(--butter);
+  border-radius: 24px;
+  box-shadow: 0 6px 0 var(--butter-deep);
+  rotate: -3deg;
+}
+
+.sprite:nth-of-type(even) .card {
+  rotate: 2.5deg;
+}
+
+.card img {
+  max-width: 112px;
+  object-fit: contain;
+}
+
+.card b {
+  font-size: 21px;
+  font-weight: 600;
+  line-height: 32px;
+  white-space: nowrap;
+}
+
+.card.is-unknown b {
+  color: #cdb898;
+}
+
+/* 招呼大家来点的小星星 */
+.sparkle {
+  position: absolute;
+  background: var(--butter);
+  clip-path: polygon(50% 0, 62% 38%, 100% 50%, 62% 62%, 50% 100%, 38% 62%, 0 50%, 38% 38%);
+  animation: twinkle 1.4s ease-in-out infinite;
+  pointer-events: none;
+}
+
+.sparkle-a {
+  left: -22px;
+  top: 6px;
+  width: 38px;
+  height: 38px;
+}
+
+.sparkle-b {
+  right: 6px;
+  top: -30px;
+  width: 48px;
+  height: 48px;
+  animation-delay: 0.45s;
+}
+
+.sparkle-c {
+  right: -26px;
+  top: 52px;
+  width: 32px;
+  height: 32px;
+  animation-delay: 0.9s;
+}
+
+/* "点我"的牌子，挂在该点的纸偶头上 */
+.tap-me {
+  position: absolute;
+  left: 50%;
+  top: -62px;
+  display: grid;
+  place-items: center;
+  width: 84px;
+  height: 44px;
+  margin-left: -42px;
+  font-size: 23px;
+  color: #fff;
+  background: var(--coral);
+  border: 4px solid #fff;
+  border-radius: 999px;
+  box-shadow: 0 4px 0 var(--coral-deep);
+  pointer-events: none;
+  animation: beckon 0.8s ease-in-out infinite;
+}
+
+.tap-me::after {
+  content: '';
+  position: absolute;
+  left: 50%;
+  top: 100%;
+  margin: 2px 0 0 -10px;
+  border: 10px solid transparent;
+  border-top: 13px solid var(--coral-deep);
+  border-bottom: 0;
+}
+
+/* 小节标题卡 */
+.part-banner {
+  position: absolute;
+  left: 50%;
+  top: 200px;
+  z-index: 25;
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  padding: 18px 44px 20px 28px;
+  white-space: nowrap;
+  background: var(--paper);
+  border: 6px solid var(--ink);
+  border-radius: 44px;
+  box-shadow: 0 10px 0 rgba(91, 70, 54, 0.2);
+  pointer-events: none;
+  animation: banner 2.4s ease forwards;
+}
+
+.part-banner img {
+  height: 96px;
+}
+
+.part-banner small {
+  display: inline-block;
+  padding: 2px 14px;
+  font-size: 18px;
+  color: #fff;
+  background: var(--mint-deep);
+  border-radius: 999px;
+}
+
+.part-banner b {
+  display: block;
+  font-size: 50px;
+  font-weight: 400;
+  line-height: 1.2;
+  color: var(--coral);
+}
+
+.part-banner span {
+  font-size: 28px;
+  font-weight: 600;
+}
+
+/* 篮子上的计数 */
+.badge {
+  position: absolute;
+  right: -18px;
+  top: -30px;
+  display: grid;
+  place-items: center;
+  width: 62px;
+  height: 62px;
+  font-size: 36px;
+  font-weight: 600;
+  color: #fff;
+  background: var(--coral);
+  border: 5px solid #fff;
+  border-radius: 50%;
+  box-shadow: 0 4px 0 var(--coral-deep);
+}
+
+/* 飞进篮子的水果 */
+.flyer {
+  position: absolute;
+  z-index: 15;
+  pointer-events: none;
+  filter: drop-shadow(0 6px 6px rgba(91, 70, 54, 0.3));
+  animation: to-basket 0.65s cubic-bezier(0.4, 0, 0.6, 1) forwards;
+}
+
+/* ---------- 对话气泡 ---------- */
+.bubble {
+  position: absolute;
+  top: 26px;
+  z-index: 20;
+  width: max-content;
+  max-width: 500px;
+  padding: 20px 30px 18px;
+  background: var(--paper);
+  border: 5px solid var(--ink);
+  border-radius: 34px;
+  box-shadow: 0 8px 0 rgba(91, 70, 54, 0.18);
+  transform-origin: 10% 110%;
+  animation: bubble-in 0.45s cubic-bezier(0.3, 1.6, 0.5, 1);
+}
+
+.bubble.is-right {
+  transform-origin: 90% 110%;
+}
+
+.bubble::after {
+  content: '';
+  position: absolute;
+  left: var(--tail);
+  bottom: -21px;
+  width: 34px;
+  height: 34px;
+  background: var(--paper);
+  border-right: 5px solid var(--ink);
+  border-bottom: 5px solid var(--ink);
+  border-bottom-right-radius: 8px;
+  transform: rotate(45deg) skew(12deg, 12deg);
+}
+
+.bubble.is-right::after {
+  left: auto;
+  right: var(--tail);
+}
+
+.bubble-who {
+  position: absolute;
+  left: 22px;
+  top: -22px;
+  padding: 1px 16px 3px;
+  font-size: 20px;
+  font-weight: 500;
+  color: #fff;
+  border: 4px solid #fff;
+  border-radius: 999px;
+  box-shadow: 0 3px 0 rgba(91, 70, 54, 0.18);
+}
+
+.bubble-en {
+  font-size: 34px;
+  font-weight: 600;
+  line-height: 1.25;
+}
+
+.bubble-zh {
+  margin-top: 6px;
+  font-size: 21px;
+  color: var(--ink-soft);
+}
+
+.no-zh .bubble-zh {
+  display: none;
+}
+
+.speak {
+  position: absolute;
+  right: -22px;
+  top: -22px;
+  display: grid;
+  place-items: center;
+  width: 58px;
+  height: 58px;
+  color: #fff;
+  background: var(--sky-deep);
+  border: 5px solid #fff;
+  border-radius: 50%;
+  box-shadow: 0 4px 0 #4f94bd;
+  transition: transform 0.15s;
+}
+
+.speak svg {
+  width: 28px;
+  height: 28px;
+}
+
+.speak:hover {
+  transform: scale(1.12) rotate(-8deg);
+}
+
+.speak:active {
+  transform: scale(0.92);
+}
+
+/* ---------- 答对时的小星星 ---------- */
+.burst {
+  position: absolute;
+  left: 50%;
+  top: 46%;
+  z-index: 30;
+  pointer-events: none;
+}
+
+.burst i {
+  position: absolute;
+  width: 30px;
+  height: 30px;
+  background: var(--c);
+  clip-path: polygon(50% 0, 62% 38%, 100% 50%, 62% 62%, 50% 100%, 38% 62%, 0 50%, 38% 38%);
+  animation: fly 0.9s cubic-bezier(0.2, 0.7, 0.3, 1) both;
+}

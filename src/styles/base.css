@@ -1,0 +1,280 @@
+/* 颜色、字体、通用按钮和动画 */
+
+:root {
+  --ink: #5b4636;
+  --ink-soft: #a08872;
+  --paper: #fffdf6;
+  --paper-edge: #e9d3b0;
+  --line: #f1ddbf;
+  --coral: #f2766b;
+  --coral-deep: #d95d52;
+  --butter: #ffd45e;
+  --butter-deep: #f2b93b;
+  --mint: #8fd6b4;
+  --mint-deep: #63b98f;
+  --sky: #9fd4f2;
+  --sky-deep: #6fb4dc;
+  --peach: #ffd9bf;
+  --peach-deep: #f0b48d;
+  --fit: 1;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html,
+body,
+#root {
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+}
+
+body {
+  font-family: 'Fredoka', 'ZCOOL KuaiLe', 'YouYuan', 'Microsoft YaHei', sans-serif;
+  color: var(--ink);
+  background-color: #fbe9cf;
+  background-image: radial-gradient(#f6d9b3 2.5px, transparent 3px);
+  background-size: 30px 30px;
+  user-select: none;
+}
+
+button,
+input {
+  font: inherit;
+  color: inherit;
+  border: 0;
+  background: none;
+}
+
+button {
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+
+button:disabled {
+  cursor: default;
+}
+
+svg path,
+svg line,
+svg circle,
+svg rect {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2.4;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+svg .fill {
+  fill: currentColor;
+}
+
+/* 整本书按 1600x900 设计，等比缩放到屏幕 */
+.book {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 1600px;
+  height: 900px;
+  margin: -450px 0 0 -800px;
+  transform: scale(var(--fit));
+}
+
+/* ---------- 动画 ---------- */
+@keyframes wiggle {
+  0%,
+  100% {
+    transform: rotate(-3deg);
+  }
+  50% {
+    transform: rotate(3deg);
+  }
+}
+
+@keyframes sway {
+  0%,
+  100% {
+    transform: rotate(-1.4deg);
+  }
+  50% {
+    transform: rotate(1.4deg) translateY(-2px);
+  }
+}
+
+@keyframes hop {
+  0%,
+  100% {
+    transform: translateY(0) scale(1, 1);
+  }
+  40% {
+    transform: translateY(-20px) scale(0.97, 1.04);
+  }
+  80% {
+    transform: translateY(0) scale(1.04, 0.96);
+  }
+}
+
+@keyframes appear {
+  0% {
+    transform: scale(0.3);
+    opacity: 0;
+  }
+  100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+@keyframes twinkle {
+  0%,
+  100% {
+    transform: scale(0.55) rotate(0deg);
+    opacity: 0.55;
+  }
+  50% {
+    transform: scale(1) rotate(45deg);
+    opacity: 1;
+  }
+}
+
+@keyframes bubble-in {
+  0% {
+    transform: scale(0.5) rotate(-6deg);
+    opacity: 0;
+  }
+  100% {
+    transform: scale(1) rotate(0);
+    opacity: 1;
+  }
+}
+
+@keyframes stick {
+  0% {
+    scale: 0.4;
+  }
+  100% {
+    scale: 1;
+  }
+}
+
+@keyframes nudge {
+  0%,
+  100% {
+    transform: translateX(0);
+  }
+  50% {
+    transform: translateX(6px);
+  }
+}
+
+@keyframes beckon {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-9px);
+  }
+}
+
+@keyframes fill {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+
+@keyframes guide-in {
+  0% {
+    transform: translateY(24px) scale(0.6);
+    opacity: 0;
+  }
+  100% {
+    transform: translateY(0) scale(1);
+    opacity: 1;
+  }
+}
+
+@keyframes miss {
+  0% {
+    transform: translateY(12px) scale(0.7);
+    opacity: 0;
+  }
+  12%,
+  36% {
+    transform: translateX(0);
+    opacity: 1;
+  }
+  20% {
+    transform: translateX(-8px);
+  }
+  28% {
+    transform: translateX(8px);
+  }
+  80% {
+    transform: translateY(0);
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(-8px);
+    opacity: 0;
+  }
+}
+
+/* 小节标题卡：弹出来，停一会儿，再飘走 */
+@keyframes banner {
+  0% {
+    transform: translateX(-50%) scale(0.5);
+    opacity: 0;
+  }
+  10%,
+  78% {
+    transform: translateX(-50%) scale(1);
+    opacity: 1;
+  }
+  100% {
+    transform: translateX(-50%) translateY(-40px) scale(0.9);
+    opacity: 0;
+  }
+}
+
+@keyframes glow {
+  0%,
+  100% {
+    box-shadow: 0 6px 0 var(--mint-deep), 0 0 0 0 rgba(143, 214, 180, 0.9);
+  }
+  50% {
+    box-shadow: 0 6px 0 var(--mint-deep), 0 0 0 12px rgba(143, 214, 180, 0);
+  }
+}
+
+@keyframes fly {
+  0% {
+    transform: translate(0, 0) scale(0.3) rotate(0);
+    opacity: 1;
+  }
+  100% {
+    transform: translate(var(--dx), var(--dy)) scale(1.2) rotate(200deg);
+    opacity: 0;
+  }
+}
+
+@keyframes to-basket {
+  0% {
+    transform: translate(-50%, 50%) scale(1);
+  }
+  45% {
+    transform: translate(calc(-50% + var(--dx) * 0.45), calc(50% + var(--dy) * 0.3 - 90px))
+      scale(1.15) rotate(-14deg);
+  }
+  100% {
+    transform: translate(calc(-50% + var(--dx)), calc(50% + var(--dy))) scale(0.5) rotate(12deg);
+  }
+}
