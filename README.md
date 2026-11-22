@@ -1,8 +1,10 @@
-# 水果小镇
+# StepInScene
 
-给小学英语课堂用的互动课。这一集是 **Let's Go Shopping**：一家人去水果摊，照着购物清单把水果买齐。
+给英语课老师用。老师说出这节课要上的生活场景，就能生成一个能走进去的英语环境：有地方，有要打交道的人，有这节课要练的词和句子。
 
-画面是立体绘本，人物是白边纸偶。角色读英文，中文只写在画面上，不跟着念出来。大屏幕、触摸白板和翻页笔都可以用。
+练什么，由场景决定。买东西就练怎么要、要几个、东西在哪儿。换一个场景，要练的内容跟着换，所以可以做针对性的学习。互动发生在教室里：孩子站到摄像头前，踏一步人就往前走，挥一挥手对面的人就打招呼；开口说出该说的英语，或者说出中文里的那个词，这一步就接上，课继续往下走。
+
+买水果是已经做好的示例，课名是 **Let's Go Shopping**。一家人去水果摊，照着购物清单把水果买齐。画面是立体绘本，人物是白边纸偶。角色读英文，中文只写在画面上，不跟着念出来。大屏幕、触摸白板和翻页笔都可以用。
 
 封面有两扇门：
 
@@ -112,12 +114,12 @@ public/art/fruit/                     这一集的图片
 public/voice/                         录好的英文语音
 public/mediapipe/                     动作识别模型（wasm 由 tools/mediapipe.mjs 复制）
 tools/voice.py                        生成自然语音
-.cursor/skills/life-scene-lesson/     用一个生活场景生成下一节课
+.cursor/skills/life-scene-lesson/     老师给出上课场景后，生成那一节课
 ```
 
-## 再做一节生活场景的课
+## 老师怎么定制下一节课
 
-给一个生活场景，就可以按水果小镇的做法做成新的一节。给 Cursor 用的步骤写在 [`.cursor/skills/life-scene-lesson/SKILL.md`](.cursor/skills/life-scene-lesson/SKILL.md)。
+这个技能是给英语课老师的。老师说出自己要上的生活场景，就按买水果这一示例，生成那一节的沉浸式环境：场景里的词和句子、能走能说的互动都在。步骤写在 [`.cursor/skills/life-scene-lesson/SKILL.md`](.cursor/skills/life-scene-lesson/SKILL.md)。
 
 人手做的时候：
 
