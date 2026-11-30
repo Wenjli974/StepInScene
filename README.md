@@ -13,6 +13,9 @@
 
 ## 课堂里长什么样
 
+https://github.com/user-attachments/assets/ea432b00-51dc-42c6-9e8e-bc0ab10ee924
+
+
 下面几张图来自课堂录屏。右下角的摄像头画面没有放进来。
 
 跟着 Jenny 说一遍。底栏是这一步要做什么，右边是老师的按钮。
